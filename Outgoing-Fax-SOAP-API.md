@@ -1,4 +1,8 @@
 # I. API Access and General Usage
+
+## Prerequisites
+To gain access to the system you must have a Monopond user account that is subscribed to a Fax Plan.
+
 ## API Web Service
 The API is available as a SOAP Web Service. This service includes a WSDL which describes the functionality available in the interface, and can be used by many programming tools (such as Apache Axis/WSDL2Java and Microsoft Visual Studio) to generate client code without the need of programming a library, thus making the Monopond Fax API programming language-agnostic and OS-independent.
 
