@@ -25,7 +25,7 @@ Once you have an API token, you can use it to send requests to the API. Simply a
 ### Accept Header
 Your requests must contain an accept header for `application/json`:
 
-`ACCEPT: application/json`
+`Accept: application/json`
 
 # II. Function Definitions
 ## Fax Numbers
