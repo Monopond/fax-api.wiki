@@ -708,8 +708,41 @@ Please see below for more details about [incoming fax callback](#incoming-fax-ca
 <a name="incoming-fax-callback-service"></a>
 # III. Incoming Fax Callback Service
 ## Description
+The incoming fax callback service allows our platform to post fax messages to you whenever a fax is received for any of your fax numbers.
+
+To take advantage of this, you are required to write a simple web service to accept requests from our system, parse them and process them accordingly. See below about the details for the request we send.
+
+Once you have deployed the web service, you can configure the callback settings for your account. Please see the ["Update Incoming Fax Callback Settings" function](#update-incoming-fax-callback-settings).
 
 ## Request
+### Request Details
+- Method: POST
+- Request Body:
+
+| Name | Type | Description |
+| --- | --- | --- |
+|**messageRef** |Long | The inbound fax message reference; The unique identifier for the fax messages sent. |
+|**faxNumber** | List | The sender's fax number |
+|**status** | String | The status of the inbound fax message; Possible Values: `RELAYED`, `ON_HOLD` |
+|**pages** | Integer | The number of pages of the fax document |
+|**tsi**  | String | The transmitting subscriber identification, used to identify the sender of the fax |
+|**cli**  | String | The customer calling line identification; This will help the receiver to identify the caller|
+|**dateReceived** | String | The date when the fax was received in our system |
+|**tiffDocumentUrl**  | String | A url of the tiff document that will expire after 24 hours |
+
+### Request Body Sample
+```json
+{
+  "messageRef": "1987665543",
+  "faxNumber": "12345677",
+  "status": "RELAYED",
+  "pages": 2,
+  "tsi": "tsi1234",
+  "cli": "cli1234",
+  "dateReceived": "2019-05-15 13:27:55",
+  "tiffDocumentUrl": "http://testtoken.cloudfront.net/test/info/file/4c19aca717d3?Expires=1559033055&Signature"
+}
+```
 
 # IV. More Information
 ## Pagination
