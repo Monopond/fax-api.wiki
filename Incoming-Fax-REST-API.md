@@ -311,6 +311,7 @@ This is the core function for fax numbers. It allows you to subscribe to availab
 - Status: `200 OK`
 - Body: [Number Subscription Request Object](#number-subscription-request)
 
+
 **Sample Response Body:**
 ```json
 {  
@@ -355,4 +356,4 @@ This is the core function for fax numbers. It allows you to subscribe to availab
 | **RESERVATION_ERROR** | Other fax number/s included in the request is/are not available anymore. |
 | **INSUFFICIENT_FUNDS** | The account doesn't have enough credits to purchase the number. |
 | **CHARGING_ERROR** | There was a problem when trying to charge your account for the number. Try again or contact support if error still occurs. |
-| **SERVICE_CONNECTION_ERROR** | There was a problem with the connection when trying to subscribe the number. Try again or contact support if error still occurs. |
+| **SERVICE_CONNECTION_ERROR** | There was a problem with the connection when trying to subscribe to the number. Try again or contact support if error still occurs. |
