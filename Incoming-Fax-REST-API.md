@@ -196,7 +196,7 @@ This function allows you to see the list of your plan subscriptions. One of the 
 | Name | Type | Description |
 | --- | --- | --- |
 | **id** | *Long* | The id for the product subscription |
-| **type** | *String* | The type of product subscription (Possible Values: `PHONE_NUMBER`, `OUTGOING_FAX`) |
+| **type** | *String* | The type of product subscription; Possible Values: `PHONE_NUMBER`, `OUTGOING_FAX` |
 | **currentPlan** | [*Plan Subscription*](#plan-subscription) | The plan subscription you're currently subscribed to |
 | **nextPlan** | [*Plan Subscription*](#plan-subscription) | The plan subscription to be subscribed to next period (Note: If a downgrade was made, the current and next plan subscriptions are different) |
 
@@ -215,7 +215,7 @@ This function allows you to see the list of your plan subscriptions. One of the 
 | Name | Type | Description |
 | --- | --- | --- |
 | **teamId** | *Long* | The account ID of the user |
-| **type** | *String* | The type of subscription credits that identifies where it can be used (Possible Values: `INCOMING_FAX_PAGES`, `OUTGOING_FAX_PAGES`, `PHONE_NUMBER_CREDITS`, `CURRENCY` |
+| **type** | *String* | The type of subscription credits that identifies where it can be used; Possible Values: `INCOMING_FAX_PAGES`, `OUTGOING_FAX_PAGES`, `PHONE_NUMBER_CREDITS`, `CURRENCY` |
 | **amount** | *String* | The remaining amount of credits left for the subscription period |
 | **currency** | *Currency* | The currency for the credits amount (Only valid for `CURRENCY` type) |
 
@@ -306,6 +306,15 @@ This is the core function for fax numbers. It allows you to subscribe to availab
 | **productSubscriptionId** | **X** | *Long* | The account's product subscription ID for phone number (See [Show Subscription](#show-subscription)) |
 | **numbers** | **X** | List of *Strings* | The list of numbers to subscribe to (See [Show Available Numbers](#show-available-numbers)) |
 
+**Sample Request Body:**
+```json
+{  
+   "productSubscriptionId":"10",
+   "numbers":[  
+      "61290000001"
+   ]
+}
+```
 
 ### Response
 - Status: `200 OK`
@@ -330,12 +339,50 @@ This is the core function for fax numbers. It allows you to subscribe to availab
 }
 ```
 
+## Show Number Subscription Request
+### Description
+This function allows you to view the result of the fax number subscription request. Since subscription to the number is not synchronous, you can check the status and result of the request using this function.
+
+### Request
+- URL: `/api/v1/number-subscription-request/{numberSubscriptionRequestId}`
+- Method: POST
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **numberSubscriptionRequestId** | **X** | *Long* | The ID of the number subscription request |
+
+### Response
+- Status: `200 OK`
+- Body: [Number Subscription Request Object](#number-subscription-request)
+
+
+**Sample Response Body:**
+```json
+Formatted JSON Data
+{  
+   "id":4,
+   "status":"DONE",
+   "numbers":[  
+      {  
+         "referenceId":"61290000001",
+         "subscriptionId":10,
+         "result":"SUCCESS",
+         "error":null,
+         "_entityType":"AddonSubscriptionAction"
+      }
+   ],
+   "_entityType":"NumberSubscriptionUserRequest"
+}
+```
+
 <a name="number-subscription-request"></a>**Number Subscription Request:**
 
 | Name | Type | Description |
 | --- | --- | --- |
 | **id** | *Long* | The ID of the number subscription request |
-| **status** | *String* | The status of the subscription to the fax number (Possible Values: `PROCESSING`, `DONE`) |
+| **status** | *String* | The status of the subscription to the fax number; Possible Values: `PROCESSING`, `DONE` |
 | **numbers** | List of [*Addon Subscription Actions*](#addon-subscription-action) | The result for the subscription to the fax number |
 
 <a name="addon-subscription-action"></a>**Addon Subscription Action:**
@@ -343,7 +390,7 @@ This is the core function for fax numbers. It allows you to subscribe to availab
 | Name | Type | Description |
 | --- | --- | --- |
 | **referenceId** | *String* | The fax number in the subscription request |
-| **result** | *String* | The result of the subscription (Possible Values: `SUCCESS`, `FAIL`) |
+| **result** | *String* | The result of the subscription; Possible Values: `SUCCESS`, `FAIL` |
 | **error** | *String* | The specific error for the subscription if the result is `FAIL` (See [below](#number-subscription-errors) for the list of possible errors) |
 | **subscriptionId** | *Long* | The account's product subscription ID for phone number |
 
@@ -357,3 +404,108 @@ This is the core function for fax numbers. It allows you to subscribe to availab
 | **INSUFFICIENT_FUNDS** | The account doesn't have enough credits to purchase the number. |
 | **CHARGING_ERROR** | There was a problem when trying to charge your account for the number. Try again or contact support if error still occurs. |
 | **SERVICE_CONNECTION_ERROR** | There was a problem with the connection when trying to subscribe to the number. Try again or contact support if error still occurs. |
+
+## Show All Subscribed Numbers
+### Description
+This function allows you to see the list of all the numbers subscribed for your account. A subscribed number may be active or inactive. A number is inactive if 1) the number has been unsubscribed or 2) account didn't have enough credits to renew the subscription for the number. 
+
+If the number is inactive, you will not be able to view new faxes received for that number. The inactive number is still reserved for your account within 30 days after it's been deactivated. This means it's guaranteed that you could still resubscribe to the number within 30 days. After that, the number is unlinked from your account and may not be available anymore.
+
+### Request
+- URL: `/api/v1/number/team-number`
+- Method: GET
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **offset** |  | *Integer* | The starting index for the records to be fetched; Must be greater than -1; Default: 0 |
+| **max** |  | *Integer* | The maximum number of records to fetch; Must be greater than 0; Maximum: 100; Default: 100 |
+| **status** |  | *String* | Filter for the status of the number; Possible Values: `ACTIVE`, `INACTIVE` |
+
+
+### Response
+- Status: `200 OK`
+- Body: Paged Team Number
+
+**Team Number:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | *String* | The phone number |
+| **teamId** | [*Phone Number Area*](#phone-number-area) | The area of the specific phone number |
+| **teamId** | [*Phone Number Area*](#phone-number-area) | The area of the specific phone number |
+| **teamId** | [*Phone Number Area*](#phone-number-area) | The area of the specific phone number |
+
+**Sample Response Body:**
+```json
+
+[
+    {
+        "number":"61290000001",
+        "numberArea":
+        {
+            "id":24,
+            "name":"Sydney",
+            "areaPrefix":"29",
+            "areaGroup":null,
+            "country":"Australia",
+            "countryPrefix":"61",
+            "_entityType":"NumberArea"
+        },
+        "_entityType":"AvailableNumberDisplayDto"
+    },
+    {
+        "number":"61290000002",
+        "numberArea":
+        {
+            "id":24,
+            "name":"Sydney",
+            "areaPrefix":"29",
+            "areaGroup":null,
+            "country":"Australia",
+            "countryPrefix":"61",
+            "_entityType":"NumberArea"
+        },
+        "_entityType":"AvailableNumberDisplayDto"
+    }
+]
+```
+
+## Unsubscribe Fax Numbers
+### Description
+This function allows you to view the result of the fax number subscription request. Since subscription to the number is not synchronous, you can check the status and result of the request using this function.
+
+### Request
+- URL: `/api/v1/number-subscription-request/{numberSubscriptionRequestId}`
+- Method: POST
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **numberSubscriptionRequestId** | **X** | *Long* | The ID of the number subscription request |
+
+### Response
+- Status: `200 OK`
+- Body: [Number Subscription Request Object](#number-subscription-request)
+
+
+**Sample Response Body:**
+```json
+Formatted JSON Data
+{  
+   "id":4,
+   "status":"DONE",
+   "numbers":[  
+      {  
+         "referenceId":"61290000001",
+         "subscriptionId":10,
+         "result":"SUCCESS",
+         "error":null,
+         "_entityType":"AddonSubscriptionAction"
+      }
+   ],
+   "_entityType":"NumberSubscriptionUserRequest"
+}
+```
