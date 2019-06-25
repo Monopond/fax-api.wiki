@@ -29,7 +29,7 @@ Your requests must contain an accept header for `application/json`:
 
 # II. Function Definitions
 
-**NOTE:** To be able to receive messages, you must first own a fax number. The following API functions show how you can subscribe to fax numbers.
+**NOTE:** To be able to receive messages, you must first own a fax number. The first few API functions below show how you can subscribe to fax numbers.
 
 ## Show Available Fax Number Locations/Areas
 ### Description
@@ -422,7 +422,7 @@ If the number is inactive, you will not be able to view new faxes received for t
 
 ### Response
 - Status: `200 OK`
-- Body: Paged Team Number
+- Body: Paged Team Number //TODO: Add link to pagination
 
 **Team Number:**
 
@@ -524,16 +524,30 @@ This function allows you to view the settings for a fax number.
 
 **Sample Response Body:**
 ```json
-
+{  
+   "senders":[],
+   "recipients":[  
+      {  
+         "id":"4ju553hd-ffu3-sgtt-fie8-ffew9efkiw93",
+         "emailAddress":"sample-user@sample.com",
+         "firstName":"Sample",
+         "lastName":"User",
+         "username":"sampleuser",
+         "_entityType":"UserSimplified"
+      }
+   ],
+   "_uuid":"fb890a4a-fd07-49f7-bcad-c98c54b2c648",
+   "_entityType":"IncomingFaxNumberSettings"
+}
 ```
 
 ## Update Fax Number Settings
 ### Description
-
+This function allows you to update the senders and recipients assigned to your numbers.
 
 ### Request
-- URL: ``
-- Method: 
+- URL: `/api/v1/incoming-fax/number-settings/${number}`
+- Method: POST
 
 **Request Parameters:**
 
@@ -541,111 +555,157 @@ This function allows you to view the settings for a fax number.
 | --- | :---: | --- | --- | 
 | **number** | **X** | *String* | The fax number |
 
+**Request Body:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **receiverIds** | **X** | List of *UUIDs* | The list of user IDs to be set as recipients; The list must NOT be empty |
+| **senderIds** | **X** | List of *UUIDs* | The list of user IDs to be set as senders |
+
+TODO: //Add link to view users here
+
+**Sample Request Body:**
+```json
+{  
+   "receiverIds":[  
+      "9dj3uuy4-fi33-tiwq-otk9-0od98shy31h2"
+   ],
+   "senderIds":[]
+}
+```
+
 ### Response
 - Status: `200 OK`
-- Body: 
-
+- Body: [Fax Number Settings Object](#fax-number-settings)
 
 **Sample Response Body:**
 ```json
-
+{  
+   "senders":[],
+   "recipients":[  
+      {  
+         "id":"9dj3uuy4-fi33-tiwq-otk9-0od98shy31h2",
+         "emailAddress":"another-user@sample.com",
+         "firstName":"Another",
+         "lastName":"User",
+         "username":"anotheruser",
+         "_entityType":"UserSimplified"
+      }
+   ],
+   "_uuid":"fuu8isk3-f9ee-04uj-f8u4-bhyyeuf83j7f",
+   "_entityType":"IncomingFaxNumberSettings"
+}
 ```
 
 <a name="fax-number-settings"></a>**Fax Number Settings:**
 
 | Name | Type | Description |
 | --- | --- | --- |
-| **recipients** | List of [*Users*](#user) | The users that are able to receive fax from the number |
-| **senders** | List of [*Users*](#user) | The users that are able to send fax using the number as TSI |
+| **recipients** | List of [*Users*](#user-simplified) (Simplified) | The users that are able to receive fax from the number |
+| **senders** | List of [*Users*](#user-simplified) (Simplified) | The users that are able to send fax using the number as TSI |
 
-**User:**
+**User (Simplified):**
 
 | Name | Type | Description |
 | --- | --- | --- |
-| **id** | List of [*Users*](#user) | The users that are able to receive fax from the number |
-| **emailAddress** | List of [*Users*](#user) | The users that are able to send fax using the number as TSI |
-| **emailAddress** | List of [*Users*](#user) | The users that are able to send fax using the number as TSI |
+| **id** | *UUID* | The ID of the user |
+| **emailAddress** | *String* | The email address of the user |
+| **username** | *String* | The username of the user |
+| **firstName** | *String* | The first name of the user |
+| **lastName** | *String* | The last name of the user |
 
 ## Update Incoming Fax Settings
 ### Description
+This function allows users to set incoming fax specific settings, like the file format of the fax document to be forwarded to the account.
 
+By default, if not set, the value of the file format is PDF.
 
 ### Request
-- URL: ``
-- Method: 
+- URL: `/api/v1/fax/incoming/internet/settings`
+- Method: POST
 
-**Request Parameters:**
+**Request Body:**
 
 | Name | Required | Type | Description |
 | --- | :---: | --- | --- | 
-| **** |  | ** |  |
+| **fileFormat** | **X** | *String* | The file format of the document for the fax that will be forwarded to the account; Possible Values: `PDF`, `TIFF`, `PNG` |
 
-### Response
-- Status: `200 OK`
-- Body: 
-
-
-**Sample Response Body:**
+**Sample Request Body:**
 ```json
-
+{  
+   "fileFormat":"PDF"
+}
 ```
 
-**Request Parameters:**
-
-| Name | Required | Type | Description |
-| --- | :---: | --- | --- | 
-| **** |  | ** |  |
-
 ### Response
 - Status: `200 OK`
-- Body: 
+- Body: Incoming Fax Settings Object
+
+**Incoming Fax Settings:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **fileFormat** | *String* |  The file format of the document for the fax that will be forwarded to the account; Possible Values: `PDF`, `TIFF`, `PNG` |
 
 
 **Sample Response Body:**
 ```json
+{  
+   "fileFormat":"PDF",
+   "_entityType":"IncomingInternetFaxSettings"
+}
 
 ```
 
 ## Update Incoming Fax Callback Settings
 ### Description
+This function allows you to enable callback for incoming fax and set a callback URL. 
 
+Please see below for more details about [incoming fax callback](#incoming-fax-callback-service).
 
 ### Request
-- URL: ``
-- Method: 
+- URL: `/api/v1/incoming-fax-callback/settings`
+- Method: POST
 
-**Request Parameters:**
+**Request Body:**
 
 | Name | Required | Type | Description |
 | --- | :---: | --- | --- | 
-| **** |  | ** |  |
+| **enabled** | **X** | *Boolean* | Indicates whether incoming fax callback is enabled for the account |
+| **callbackUrl** |  | *String* | The callback url where requests will be posted |
+
+**Sample Request Body:**
+```json
+{
+    "callbackUrl": "https://callback.com",
+    "enabled": true
+}
+```
 
 ### Response
 - Status: `200 OK`
-- Body: 
+- Body: Callback Settings Object
+
+**Callback Settings:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **teamId** | *Long* |  The account ID of the user |
+| **callbackUrl** | *Long* |  The callback url where requests will be posted |
+| **enabled** | *Boolean* |  Indicates whether incoming fax callback is enabled for the account |
 
 
 **Sample Response Body:**
 ```json
-
+{
+    "teamId": 5,
+    "callbackUrl": "https://callback.com",
+    "enabled": true,
+    "_entityType": "CallbackSettings"
+}
 ```
 
-**Request Parameters:**
-
-| Name | Required | Type | Description |
-| --- | :---: | --- | --- | 
-| **** |  | ** |  |
-
-### Response
-- Status: `200 OK`
-- Body: 
-
-
-**Sample Response Body:**
-```json
-
-```
-
+<a name="incoming-fax-callback-service"></a>
 # III. Incoming Fax Callback Service
 ## Description
 
