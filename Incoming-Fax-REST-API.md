@@ -13,8 +13,8 @@ To access the API, use the following URLs:
 
 ## Building a Request
 
-### Authorisation Headers
-The Incoming Fax API uses bearer tokens to authorise users on the platform. 
+### Authorization Headers
+The Incoming Fax API uses bearer tokens to authorize users on the platform. 
 
 To generate a token, log in to your account then go to Account Settings > Profile > API Tokens. 
 
@@ -27,6 +27,19 @@ Your requests must contain an accept header for `application/json`:
 
 `Accept: application/json`
 
+### Role Authorization
+Aside from user authentication, users are authorized or restricted to access API functions based on the assigned user roles.
+
+Here are the available roles for a user:
+```
+ROLE_TEAM_OWNER
+ROLE_TEAM_MANAGER
+ROLE_FINANCE_ADMIN
+ROLE_PRODUCT_ACCESS
+```
+
+The allowed roles for each of the API functions are listed in the request definition.
+
 # II. Function Definitions
 
 **NOTE:** To be able to receive messages, you must first own a fax number. The first few API functions below show how you can subscribe to fax numbers.
@@ -38,6 +51,7 @@ This function allows you to see the locations of fax numbers enabled for your ac
 ### Request
 - URL: `/api/v1/number/available-location`
 - Method: GET
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`
 
 ### Response
 - Status: `200 OK`
@@ -111,6 +125,7 @@ This function allows you to see the list of available numbers for a specified lo
 ### Request
 - URL: `/api/v1/number/area/{areaId}/available-number`
 - Method: GET
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`
 
 **Request Parameters:**
 
@@ -171,6 +186,7 @@ This function allows you to see the list of your plan subscriptions. One of the 
 ### Request
 - URL: `/api/v1/subscription`
 - Method: GET
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`, `ROLE_FINANCE_ADMIN`, `ROLE_PRODUCT_ACCESS`
 
 ### Response
 - Status: `200 OK`
@@ -295,6 +311,7 @@ This is the core function for fax numbers. It allows you to subscribe to availab
 ### Request
 - URL: `/api/v1/number-subscription-request`
 - Method: POST
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`, `ROLE_FINANCE_ADMIN`, `ROLE_PRODUCT_ACCESS`
 
 **Request Body:**
 
@@ -343,6 +360,7 @@ This function allows you to view the result of the fax number subscription reque
 ### Request
 - URL: `/api/v1/number-subscription-request/{numberSubscriptionRequestId}`
 - Method: POST
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`, `ROLE_FINANCE_ADMIN`, `ROLE_PRODUCT_ACCESS`
 
 **Request Parameters:**
 
@@ -410,6 +428,7 @@ If the number is inactive, you will not be able to view new faxes received for t
 ### Request
 - URL: `/api/v1/number/team-number`
 - Method: GET
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`
 
 **Request Parameters:**
 
@@ -422,7 +441,7 @@ If the number is inactive, you will not be able to view new faxes received for t
 
 ### Response
 - Status: `200 OK`
-- Body: Paged Team Number //TODO: Add link to pagination
+- Body: Paged Team Number (See [Pagination](#pagination))
 
 **Team Number:**
 
@@ -445,8 +464,8 @@ If the number is inactive, you will not be able to view new faxes received for t
 	"teamId": 5,
 	"status": "ACTIVE",
 	"inactiveReason": "",
-	"dateActivated": "2018-07-17T12:08:17.808+0000",
-	"dateDeactivated": "2018-07-17T12:08:17.808+0000",
+	"dateActivated": "2018-07-17T12:08:17.808Z",
+	"dateDeactivated": null,
 	"forRenewal": true,
 	"number": "61290000001",
         "numberArea":{
@@ -471,6 +490,7 @@ Once a number has been unsubscribed from your account, you have 30 days until th
 ### Request
 - URL: `/api/v1/number-subscription/{number}/unsubscribe`
 - Method: `POST`
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`, `ROLE_FINANCE_ADMIN`, `ROLE_PRODUCT_ACCESS`
 
 **Request Parameters:**
 
@@ -490,6 +510,7 @@ Aside from unsubscribing, there are other reasons for a fax number to be inactiv
 ### Request
 - URL: `/api/v1/number-subscription/{number}/unsubscribe-inactive`
 - Method: POST
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`, `ROLE_FINANCE_ADMIN`, `ROLE_PRODUCT_ACCESS`
 
 **Request Parameters:**
 
@@ -510,6 +531,7 @@ This function allows you to view the settings for a fax number.
 ### Request
 - URL: `/api/v1/incoming-fax/number-settings/${number}`
 - Method: GET
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`
 
 **Request Parameters:**
 
@@ -548,6 +570,7 @@ This function allows you to update the senders and recipients assigned to your n
 ### Request
 - URL: `/api/v1/incoming-fax/number-settings/${number}`
 - Method: POST
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`
 
 **Request Parameters:**
 
@@ -623,6 +646,7 @@ By default, if not set, the value of the file format is PDF.
 ### Request
 - URL: `/api/v1/fax/incoming/internet/settings`
 - Method: POST
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`, `ROLE_PRODUCT_ACCESS`
 
 **Request Body:**
 
@@ -666,6 +690,7 @@ Please see below for more details about [incoming fax callback](#incoming-fax-ca
 ### Request
 - URL: `/api/v1/incoming-fax-callback/settings`
 - Method: POST
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`
 
 **Request Body:**
 
@@ -721,16 +746,16 @@ Once you have deployed the web service, you can configure the callback settings 
 
 | Name | Type | Description |
 | --- | --- | --- |
-|**messageRef** |Long | The inbound fax message reference; The unique identifier for the fax messages sent. |
-|**faxNumber** | List | The sender's fax number |
-|**status** | String | The status of the inbound fax message; Possible Values: `RELAYED`, `ON_HOLD` |
-|**pages** | Integer | The number of pages of the fax document |
-|**tsi**  | String | The transmitting subscriber identification, used to identify the sender of the fax |
-|**cli**  | String | The customer calling line identification; This will help the receiver to identify the caller|
-|**dateReceived** | String | The date when the fax was received in our system |
-|**tiffDocumentUrl**  | String | A url of the tiff document that will expire after 24 hours |
+|**messageRef** | *Long* | The inbound fax message reference; The unique identifier for the fax messages sent. |
+|**faxNumber** | List of *Strings* | The sender's fax number |
+|**status** | *String* | The status of the inbound fax message; Possible Values: `RELAYED`, `ON_HOLD` |
+|**pages** | *Integer* | The number of pages of the fax document |
+|**tsi**  | *String* | The transmitting subscriber identification, used to identify the sender of the fax |
+|**cli**  | *String* | The customer calling line identification; This will help the receiver to identify the caller|
+|**dateReceived** | *Date* | The date when the fax was received in our system |
+|**tiffDocumentUrl**  | *String* | A url of the tiff document that will expire after 24 hours |
 
-### Request Body Sample
+### Sample Request Body
 ```json
 {
   "messageRef": "1987665543",
@@ -739,7 +764,7 @@ Once you have deployed the web service, you can configure the callback settings 
   "pages": 2,
   "tsi": "tsi1234",
   "cli": "cli1234",
-  "dateReceived": "2019-05-15 13:27:55",
+  "dateReceived": "2019-06-13T13:32:33.000Z",
   "tiffDocumentUrl": "http://testtoken.cloudfront.net/test/info/file/4c19aca717d3?Expires=1559033055&Signature"
 }
 ```
@@ -747,4 +772,65 @@ Once you have deployed the web service, you can configure the callback settings 
 # IV. More Information
 ## Pagination
 
+### Details
+Some of the JSON response from our platform may be paginated. Here is the format for paginated responses:
+
+| Name | Type | Description |
+| --- | --- | --- |
+|**content** | List of *Objects* | The list of objects |
+|**totalElements** | *Integer* | The total number of records |
+
+### Sample Paginated Response
+```json
+{  
+   "id":"0d598b60-52b1-4787-879d-0a501b8b60ff",
+   "content":[  
+      {  
+         "id":1,
+         "teamId":5,
+         "status":"ACTIVE",
+         "inactiveReason":"",
+         "dateActivated":"2018-07-17T12:08:17.808Z",
+         "dateDeactivated":null,
+         "forRenewal":true,
+         "number":"61290000001",
+         "numberArea":{  
+            "id":24,
+            "name":"Sydney",
+            "areaPrefix":"29",
+            "areaGroup":null,
+            "country":"Australia",
+            "countryPrefix":"61",
+            "_entityType":"NumberArea"
+         },
+         "_entityType":"TeamNumber"
+      },
+      {  
+         "id":2,
+         "teamId":5,
+         "status":"INACTIVE",
+         "inactiveReason":"UNSUBSCRIBED",
+         "dateActivated":"2018-07-17T12:08:17.808Z",
+         "dateDeactivated":"2018-08-17T16:00:00.000Z",
+         "forRenewal":false,
+         "number":"61290000002",
+         "numberArea":{  
+            "id":24,
+            "name":"Sydney",
+            "areaPrefix":"29",
+            "areaGroup":null,
+            "country":"Australia",
+            "countryPrefix":"61",
+            "_entityType":"NumberArea"
+         },
+         "_entityType":"TeamNumber"
+      }
+   ],
+   "totalElements":2,
+   "_entityType":"PageTeamNumber"
+}
+```
+
 ## Data Format
+### Dates
+Dates are always passed in ISO-8601 format with UTC Timezone. For example: `2019-06-13T16:25:32.000Z` 
