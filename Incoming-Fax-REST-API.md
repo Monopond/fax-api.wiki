@@ -30,6 +30,7 @@ Your requests must contain an accept header for `application/json`:
 ### Role Authorization
 Aside from user authentication, users are authorized or restricted to access API functions based on the assigned user roles.
 
+#### Roles
 Here are the available roles for a user:
 ```
 ROLE_TEAM_OWNER
@@ -452,7 +453,7 @@ If the number is inactive, you will not be able to view new faxes received for t
 | **number** | *String* | The fax number |
 | **numberArea** | [*Number Area*](#number-area) | The area of the fax number |
 | **status** | *String* | The status of the fax number; Possible Values: `ACTIVE`, `INACTIVE` |
-| **inactiveReason** | *String* | The reason why the number is inactive (Please see below for possible values) |
+| **inactiveReason** | *String* | The reason why the number is inactive; Possible Values: `UNSUBSCRIBED`, `INSUFFICIENT_FUNDS`, `UNABLE_TO_CALCULATE_COST`, `CHARGING_ERROR` |
 | **dateActivated** | *Date* | The date when the fax number was activated |
 | **dateDeactivated** | *Date* | The date when the fax number was deactivated |
 | **forRenewal** | *Boolean* | Indicates whether the number will be renewed next subscription period |
@@ -585,7 +586,7 @@ This function allows you to update the senders and recipients assigned to your n
 | **receiverIds** | **X** | List of *UUIDs* | The list of user IDs to be set as recipients; The list must NOT be empty |
 | **senderIds** | **X** | List of *UUIDs* | The list of user IDs to be set as senders |
 
-TODO: //Add link to view users here
+Note: See ["Show Active Users"](#show-active-users) to get the user IDs for your account.
 
 **Sample Request Body:**
 ```json
@@ -636,6 +637,86 @@ TODO: //Add link to view users here
 | **username** | *String* | The username of the user |
 | **firstName** | *String* | The first name of the user |
 | **lastName** | *String* | The last name of the user |
+
+## Show Active Users
+### Description
+This function allows you to list all the active users for your account.
+
+### Request
+- URL: `/api/v1/user/active`
+- Method: GET
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **offset** |  | *Integer* | The starting index for the records to be fetched; Must be greater than -1; Default: 0 |
+| **max** |  | *Integer* | The maximum number of records to fetch; Must be greater than 0; |
+
+### Response
+- Status: `200 OK`
+- Body: Paginated Users Object
+
+**Paginated Users:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **paginatedUsers** | List of [*Users*](#user) | The list of active users |
+| **totalUsers** | *Integer* | The total number of users |
+
+<a name="user"></a>**User:**
+NOTE: Some fields that are not relevant have been omitted.
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | *Long* | The ID of the user |
+| **emailAddress** | *String* | The email address of the user |
+| **username** | *String* | The username of the user |
+| **firstName** | *String* | The first name of the user |
+| **lastName** | *String* | The last name of the user |
+| **roles** | List of *Strings* | The list of [Roles](#roles) of the user |
+| **team** | *Long* | The account ID of the user |
+| **dateCreated** | *String* | The date when the user was created |
+| **confirmed** | *Boolean* | Indicates whether the user has verified their email |
+| **lastSeen** | *Date* | The date when the user was last logged in |
+| **lastActivity** | *Date* | The date of the last activity of the user |
+
+**Sample Response Body:**
+```json
+{  
+   "paginatedUsers":[  
+      {  
+         "id":"4ju553hd-ffu3-sgtt-fie8-ffew9efkiw93",
+         "username":"sampleuser",
+         "emailAddress":"sample-user@sample.com",
+         "status":"ACTIVE",
+         "enabled":true,
+         "lastActivity":"2018-06-23T12:37:00.219Z",
+         "customFieldValues":[],
+         "roles":[  
+            "ROLE_WHITELABEL_ACCESS",
+            "ROLE_TEAM_OWNER",
+            "ROLE_TEAM_MANAGER",
+            "ROLE_FINANCE_ADMIN",
+            "ROLE_PRODUCT_ACCESS"
+         ],
+         "firstName":"Sample",
+         "lastName":"User",
+         "team":5,
+         "teamStatus":"ACTIVE",
+         "confirmed":true,
+         "dateCreated":"2018-03-11T15:17:08.690Z",
+         "lastSeen":"2018-06-23T12:37:00.219Z",
+         "imageUrl":null,
+         "_entityType":"User"
+      }
+   ],
+   "totalUsers":1,
+   "_entityType":"PaginatedTeamMembers",
+   "_uuid":"9a1c4030-2860-4555-99a4-cb3bb26f9928"
+}
+```
 
 ## Update Incoming Fax Settings
 ### Description
