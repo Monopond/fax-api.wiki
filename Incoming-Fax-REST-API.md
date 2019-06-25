@@ -28,11 +28,10 @@ Your requests must contain an accept header for `application/json`:
 `Accept: application/json`
 
 # II. Function Definitions
-**Fax Numbers**
 
-To be able to receive messages, you must first own a fax number. These API functions will allow you to subscribe and unsubscribe fax numbers. 
+**NOTE:** To be able to receive messages, you must first own a fax number. The following API functions show how you can subscribe to fax numbers.
 
-## Show Available Locations/Areas
+## Show Available Fax Number Locations/Areas
 ### Description
 This function allows you to see the locations of fax numbers enabled for your account. The area ID is needed to view the list of available numbers for subscription.
 
@@ -48,16 +47,16 @@ This function allows you to see the locations of fax numbers enabled for your ac
 
 | Name | Type | Description |
 | --- | --- | --- |
-| **area** | [*Phone Number Area*](#phone-number-area) | The phone number area/location |
+| **area** | [*Number Area*](#number-area) | The fax number area/location |
 | **cost** | *BigDecimal* | The monthly cost of a number for the specific location |
 | **currency** | *Currency* | The currency for the monthly cost |
 | **allowedToUseCredits** | *Boolean* | Indicates whether number credits can be used to pay for numbers for the specific location |
 
-<a name="phone-number-area"></a>**Phone Number Area:**
+<a name="number-area"></a>**Number Area:**
 
 | Name | Type | Description |
 | --- | --- | --- |
-| **id** | *Long* | The id for the phone number area |
+| **id** | *Long* | The id for the fax number area |
 | **name** | *String* | The area/location name (this is usually the city name) |
 | **areaPrefix** | *String* | The local prefix for the number |
 | **country** | *String* | The country name where the area belongs to |
@@ -105,7 +104,7 @@ This function allows you to see the locations of fax numbers enabled for your ac
 ]
 ```
 
-## Show Available Numbers
+## Show Available Fax Numbers
 ### Description
 This function allows you to see the list of available numbers for a specified location/area id. These available numbers are the numbers that you can subscribe to and receive fax from.
 
@@ -129,8 +128,8 @@ This function allows you to see the list of available numbers for a specified lo
 
 | Name | Type | Description |
 | --- | --- | --- |
-| **number** | *String* | The phone number |
-| **numberArea** | [*Phone Number Area*](#phone-number-area) | The area of the specific phone number |
+| **number** | *String* | The fax number |
+| **numberArea** | [*Number Area*](#number-area) | The area of the specific fax number |
 
 **Sample Response Body:**
 ```json
@@ -138,8 +137,7 @@ This function allows you to see the list of available numbers for a specified lo
 [
     {
         "number":"61290000001",
-        "numberArea":
-        {
+        "numberArea": {
             "id":24,
             "name":"Sydney",
             "areaPrefix":"29",
@@ -152,8 +150,7 @@ This function allows you to see the list of available numbers for a specified lo
     },
     {
         "number":"61290000002",
-        "numberArea":
-        {
+        "numberArea": {
             "id":24,
             "name":"Sydney",
             "areaPrefix":"29",
@@ -169,7 +166,7 @@ This function allows you to see the list of available numbers for a specified lo
 
 ## Show Subscription
 ### Description
-This function allows you to see the list of your plan subscriptions. One of the prerequisites for subscribing to a phone number is that your account must be subscribed to a phone number plan. The subscription, particularly the product subscription ID for "phone number", is needed to subscribe to a fax number.
+This function allows you to see the list of your plan subscriptions. One of the prerequisites for subscribing to a fax number is that your account must be subscribed to a numbers plan. The subscription, particularly the product subscription ID for "phone number", is needed to subscribe to a fax number.
 
 ### Request
 - URL: `/api/v1/subscription`
@@ -293,7 +290,7 @@ This function allows you to see the list of your plan subscriptions. One of the 
 
 ## Subscribe to Fax Numbers
 ### Description
-This is the core function for fax numbers. It allows you to subscribe to available fax numbers. Each subscription to a fax number has a monthly cost. If available, phone number credits may be used to pay for the fax numbers.
+This is the core function for fax numbers. It allows you to subscribe to available fax numbers. Each subscription to a fax number has a monthly cost. If available, number credits may be used to pay for the fax numbers.
 
 ### Request
 - URL: `/api/v1/number-subscription-request`
@@ -303,7 +300,7 @@ This is the core function for fax numbers. It allows you to subscribe to availab
 
 | Name | Required | Type | Description |
 | --- | :---: | --- | --- | 
-| **productSubscriptionId** | **X** | *Long* | The account's product subscription ID for phone number (See [Show Subscription](#show-subscription)) |
+| **productSubscriptionId** | **X** | *Long* | The account's product subscription ID for number plan (See [Show Subscription](#show-subscription)) |
 | **numbers** | **X** | List of *Strings* | The list of numbers to subscribe to (See [Show Available Numbers](#show-available-numbers)) |
 
 **Sample Request Body:**
@@ -360,7 +357,6 @@ This function allows you to view the result of the fax number subscription reque
 
 **Sample Response Body:**
 ```json
-Formatted JSON Data
 {  
    "id":4,
    "status":"DONE",
@@ -392,7 +388,7 @@ Formatted JSON Data
 | **referenceId** | *String* | The fax number in the subscription request |
 | **result** | *String* | The result of the subscription; Possible Values: `SUCCESS`, `FAIL` |
 | **error** | *String* | The specific error for the subscription if the result is `FAIL` (See [below](#number-subscription-errors) for the list of possible errors) |
-| **subscriptionId** | *Long* | The account's product subscription ID for phone number |
+| **subscriptionId** | *Long* | The account's product subscription ID for number plan |
 
 <a name="number-subscription-errors"></a>**Number Subscription Errors:**
 
@@ -432,19 +428,28 @@ If the number is inactive, you will not be able to view new faxes received for t
 
 | Name | Type | Description |
 | --- | --- | --- |
-| **id** | *String* | The phone number |
-| **teamId** | [*Phone Number Area*](#phone-number-area) | The area of the specific phone number |
-| **teamId** | [*Phone Number Area*](#phone-number-area) | The area of the specific phone number |
-| **teamId** | [*Phone Number Area*](#phone-number-area) | The area of the specific phone number |
+| **id** | *Long* | The ID of the team fax number |
+| **teamId** | *Long* | The account ID of the user |
+| **number** | *String* | The fax number |
+| **numberArea** | [*Number Area*](#number-area) | The area of the fax number |
+| **status** | *String* | The status of the fax number; Possible Values: `ACTIVE`, `INACTIVE` |
+| **inactiveReason** | *String* | The reason why the number is inactive (Please see below for possible values) |
+| **dateActivated** | *Date* | The date when the fax number was activated |
+| **dateDeactivated** | *Date* | The date when the fax number was deactivated |
+| **forRenewal** | *Boolean* | Indicates whether the number will be renewed next subscription period |
 
 **Sample Response Body:**
 ```json
-
-[
-    {
-        "number":"61290000001",
-        "numberArea":
-        {
+{
+	"id": 1,
+	"teamId": 5,
+	"status": "ACTIVE",
+	"inactiveReason": "",
+	"dateActivated": "2018-07-17T12:08:17.808+0000",
+	"dateDeactivated": "2018-07-17T12:08:17.808+0000",
+	"forRenewal": true,
+	"number": "61290000001",
+        "numberArea":{
             "id":24,
             "name":"Sydney",
             "areaPrefix":"29",
@@ -453,59 +458,200 @@ If the number is inactive, you will not be able to view new faxes received for t
             "countryPrefix":"61",
             "_entityType":"NumberArea"
         },
-        "_entityType":"AvailableNumberDisplayDto"
-    },
-    {
-        "number":"61290000002",
-        "numberArea":
-        {
-            "id":24,
-            "name":"Sydney",
-            "areaPrefix":"29",
-            "areaGroup":null,
-            "country":"Australia",
-            "countryPrefix":"61",
-            "_entityType":"NumberArea"
-        },
-        "_entityType":"AvailableNumberDisplayDto"
-    }
-]
+	"_entityType": "TeamNumber"
+}
 ```
 
 ## Unsubscribe Fax Numbers
 ### Description
-This function allows you to view the result of the fax number subscription request. Since subscription to the number is not synchronous, you can check the status and result of the request using this function.
+This function allows you to unsubscribe from fax numbers. When you send a request to unsubscribe from a fax number, the number will be unsubscribed from your account next subscription period. This means that you can still use the fax number before your subscription is renewed.
+
+Once a number has been unsubscribed from your account, you have 30 days until the number is revoked. During this time, you can still resubscribe to your number and there's no risk that other users have purchased that same number. After 30 days, the number will be revoked and there's no guarantee that you can subscribe to the number again.
 
 ### Request
-- URL: `/api/v1/number-subscription-request/{numberSubscriptionRequestId}`
+- URL: `/api/v1/number-subscription/{number}/unsubscribe`
+- Method: `POST`
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **number** | **X** | *String* | The active fax number to unsubscribe |
+
+### Response
+- Status: `200 OK`
+- Body: None
+
+
+## Unsubscribe Inactive Fax Numbers
+### Description
+Aside from unsubscribing, there are other reasons for a fax number to be inactive. It might have been deactivated due to insufficient funds. This function allows you to unsubscribe from inactive numbers that were deactivated because of reasons other than unsubscribing.
+
+### Request
+- URL: `/api/v1/number-subscription/{number}/unsubscribe-inactive`
 - Method: POST
 
 **Request Parameters:**
 
 | Name | Required | Type | Description |
 | --- | :---: | --- | --- | 
-| **numberSubscriptionRequestId** | **X** | *Long* | The ID of the number subscription request |
+| **number** | **X** | *String* | The inactive fax number to unsubscribe |
 
 ### Response
 - Status: `200 OK`
-- Body: [Number Subscription Request Object](#number-subscription-request)
+- Body: None
+
+## Show Fax Number Settings
+### Description
+Once you are subscribed to a fax number, you can view and change the settings for the number. The settings contain the details for which user will be able to receive faxes received for that number. It also contains details for which user will be able to send a fax using that number as the TSI (This is for outgoing fax functionality). By default, the user that subscribed to the number is added as a recipient for the fax number.
+
+This function allows you to view the settings for a fax number.
+
+### Request
+- URL: `/api/v1/incoming-fax/number-settings/${number}`
+- Method: GET
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **number** | **X** | *String* | The fax number |
+
+### Response
+- Status: `200 OK`
+- Body: [Fax Number Settings Object](#fax-number-settings)
 
 
 **Sample Response Body:**
 ```json
-Formatted JSON Data
-{  
-   "id":4,
-   "status":"DONE",
-   "numbers":[  
-      {  
-         "referenceId":"61290000001",
-         "subscriptionId":10,
-         "result":"SUCCESS",
-         "error":null,
-         "_entityType":"AddonSubscriptionAction"
-      }
-   ],
-   "_entityType":"NumberSubscriptionUserRequest"
-}
+
 ```
+
+## Update Fax Number Settings
+### Description
+
+
+### Request
+- URL: ``
+- Method: 
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **number** | **X** | *String* | The fax number |
+
+### Response
+- Status: `200 OK`
+- Body: 
+
+
+**Sample Response Body:**
+```json
+
+```
+
+<a name="fax-number-settings"></a>**Fax Number Settings:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **recipients** | List of [*Users*](#user) | The users that are able to receive fax from the number |
+| **senders** | List of [*Users*](#user) | The users that are able to send fax using the number as TSI |
+
+**User:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | List of [*Users*](#user) | The users that are able to receive fax from the number |
+| **emailAddress** | List of [*Users*](#user) | The users that are able to send fax using the number as TSI |
+| **emailAddress** | List of [*Users*](#user) | The users that are able to send fax using the number as TSI |
+
+## Update Incoming Fax Settings
+### Description
+
+
+### Request
+- URL: ``
+- Method: 
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **** |  | ** |  |
+
+### Response
+- Status: `200 OK`
+- Body: 
+
+
+**Sample Response Body:**
+```json
+
+```
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **** |  | ** |  |
+
+### Response
+- Status: `200 OK`
+- Body: 
+
+
+**Sample Response Body:**
+```json
+
+```
+
+## Update Incoming Fax Callback Settings
+### Description
+
+
+### Request
+- URL: ``
+- Method: 
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **** |  | ** |  |
+
+### Response
+- Status: `200 OK`
+- Body: 
+
+
+**Sample Response Body:**
+```json
+
+```
+
+**Request Parameters:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **** |  | ** |  |
+
+### Response
+- Status: `200 OK`
+- Body: 
+
+
+**Sample Response Body:**
+```json
+
+```
+
+# III. Incoming Fax Callback Service
+## Description
+
+## Request
+
+# IV. More Information
+## Pagination
+
+## Data Format
