@@ -1,3 +1,4 @@
+<a name="api-access-and-general-usage"></a>
 # I. API Access and General Usage
 
 ## Prerequisites
@@ -41,6 +42,7 @@ ROLE_PRODUCT_ACCESS
 
 The allowed roles for each of the API functions are listed in the request definition.
 
+<a name="function-definitions"></a>
 # II. Function Definitions
 
 **NOTE:** To be able to receive messages, you must first own a fax number. The first few API functions below show how you can subscribe to fax numbers.
@@ -850,6 +852,7 @@ Once you have deployed the web service, you can configure the callback settings 
 }
 ```
 
+<a name="more-information"></a>
 # IV. More Information
 ## Pagination
 
