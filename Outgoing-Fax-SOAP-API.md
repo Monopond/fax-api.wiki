@@ -1,4 +1,4 @@
-<a name="apiAccessAndGeneralUsage"></a> 
+<a name="api-access-and-general-usage"></a> 
 # I. API Access and General Usage
 
 ## Prerequisites
@@ -68,7 +68,7 @@ Alternatively if you are sending raw XML to the API you will need to apply the s
     </soapenv:Header>
 ...
 ```
-<a name="functionDefinitions"></a> 
+<a name="function-definitions"></a> 
 # II. Function Definitions
 ## SendFax
 ### Description
@@ -1096,7 +1096,7 @@ This function will throw one of the following SOAP faults/exceptions if somethin
 **DocumentRefDoesNotExistException**, **InternalServerException**.
 You can find more details on these faults in Section 5 of this document.You can find more details on these faults in the next section of this document.
 
-<a name="outboundCallbackService"></a> 
+<a name="outbound-callback-service"></a> 
 # III. Outbound Callback Service
 ## Description
 The outbound callback service allows our platform to post fax results to you on fax message completion.
@@ -1117,7 +1117,7 @@ Once you have deployed the web service, please contact your account manager with
 </FaxMessages>
 ```
 
-<a name="moreInformation"></a> 
+<a name="more-information"></a> 
 # IV. More Information
 ## Exceptions/SOAP Faults
 If an error occurs during a request on the Monopond Fax API the service will throw a SOAP fault or exception. Each exception is listed in detail below. To see which exceptions match up to the function calls please refer to the function descriptions in the previous sectionSection 3.
@@ -1242,7 +1242,7 @@ Verdana-Regular
 Webdings-Regular
 ```
 
-<a name="apiExamples"></a> 
+<a name="api-examples"></a> 
 # V. API Examples
 ## SendFax
 ### Sending a single fax message
