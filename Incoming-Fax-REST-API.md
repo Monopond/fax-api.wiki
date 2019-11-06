@@ -733,8 +733,8 @@ This function allows users to view all inbox messages received.
 
 | Name | Required | Type | Description |
 | --- | :---: | --- | --- | 
-| **max** |  | *Number* | The max number of broadcasts to be retrieved. |
-| **offset** |  | *Number* | The start index of the list of fax broadcasts to be returned. |
+| **max** |  | *Integer* | The max number of broadcasts to be retrieved. |
+| **offset** |  | *Integer* | The start index of the list of fax broadcasts to be returned. |
 | **dateFrom** |  | *String* |Date started in `UTC` (yyyy-MM-dd'T'HH:mm:ss.SSS'Z') |
 | **dateTo** |  | *String* | Date end in `UTC` (yyyy-MM-dd'T'HH:mm:ss.SSS'Z'). |
 
@@ -745,6 +745,15 @@ This function allows users to view all inbox messages received.
 | Name | Type | Description |
 | --- | --- | --- |
 | **id** | *String* |  The id of the incoming fax inbox message. |
+| **teamFaxNumber** | *String* |  The sender's fax number. |
+| **status** | *String* |  The status of the incoming fax inbox message. |
+| **tsi** | *String* |  The status of the inbound fax message; Possible Values: RELAYED, ON_HOLD |
+| **cli** | *String* | The customer calling line identification; This will help the receiver to identify the caller. |
+| **dateReceived** | *String* |  The date when the fax was received in our system. |
+| **pages** | *Integer* |  The number of pages of the fax document. |
+| **tiffPreview** | *String* |  A url of the tiff document. |
+| **pdfPreview** | *String* |  A url of the pdf document. |
+| **pngDocumentPreviews** | *List* |  A list of urls of the png documents per page. |
 
 **Sample Response Body:**
 ```json
@@ -784,7 +793,7 @@ This function allows users to delete the document attached to the inbox message.
 
 | Name | Required | Type | Description |
 | --- | :---: | --- | --- | 
-| **incomingFaxId** | **Yes** | *String* | The id of the incoming fax message on which it's document will be deleted. |
+| **incomingFaxId** | **X** | *String* | The id of the incoming fax message on which it's document will be deleted. |
 
 ### Response
 - Status: `204 NO CONTENT`
