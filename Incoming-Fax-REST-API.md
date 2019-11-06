@@ -720,6 +720,88 @@ NOTE: Some fields that are not relevant have been omitted.
 }
 ```
 
+## Show Incoming Fax Inbox Message
+### Description
+This function allows users to view all inbox messages received.
+
+### Request
+- URL: `/api/v1/fax/internet/inbox-message`
+- Method: GET
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`, `ROLE_PRODUCT_ACCESS`
+
+**Request Body:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **max** |  | *Number* | The max number of broadcasts to be retrieved. |
+| **offset** |  | *Number* | The start index of the list of fax broadcasts to be returned. |
+| **dateFrom** |  | *String* |Date started in `UTC` (yyyy-MM-dd'T'HH:mm:ss.SSS'Z') |
+| **dateTo** |  | *String* | Date end in `UTC` (yyyy-MM-dd'T'HH:mm:ss.SSS'Z'). |
+
+### Response
+- Status: `200 OK`
+- Body: Incoming Fax Message Object
+
+**Incoming Fax Settings:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **fileFormat** | *String* |  The file format of the document for the fax that will be forwarded to the account; Possible Values: `PDF`, `TIFF`, `PNG` |
+
+
+**Sample Response Body:**
+```json
+{
+    "content": [
+        {
+            "id": "1",
+            "teamFaxNumber": "61234567890",
+            "status": "RELAYED",
+            "tsi": "123456789",
+            "cli": "61000000000",
+            "dateReceived": "2017-10-10T10:13:19.000Z",
+            "pages": 1,
+            "tiffPreview": "https://d312345abcdef.cloudfront.net/000/fax/incoming/internet/a123/xxxx.tiff",
+            "pdfPreview": "https://d312345abcdef.cloudfront.net/000/fax/incoming/internet/a123/xxxx.pdf",
+            "pngDocumentPreviews": [
+                "https://d312345abcdef.cloudfront.net/000/fax/incoming/internet/png-preview/b123/xxxx.png",
+                "https://d312345abcdef.cloudfront.net/000/fax/incoming/internet/png-preview/b123/xxxx.png"
+            ]
+        }
+    ],
+    "totalElements": 1,
+    "_uuid": "InternetFaxInboxMessages-uuid"
+}
+```
+
+## Delete Incoming Fax Inbox Message Document
+### Description
+This function allows users to delete the document attached to the inbox message.
+
+### Request
+- URL: `/api/v1/incoming-fax/${incomingFaxId}/document`
+- Method: DELETE
+- Allowed Roles: `ROLE_TEAM_OWNER`, `ROLE_TEAM_MANAGER`, `ROLE_PRODUCT_ACCESS`
+
+**Request Body:**
+
+| Name | Required | Type | Description |
+| --- | :---: | --- | --- | 
+| **incomingFaxId** | **Yes** | *String* | The id of the incoming fax message on which it's document will be deleted. |
+
+### Response
+- Status: `204 NO CONTENT`
+- Body: _No response body__
+
+**Incoming Fax Settings:**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **fileFormat** | *String* |  The file format of the document for the fax that will be forwarded to the account; Possible Values: `PDF`, `TIFF`, `PNG` |
+
+
+**Sample Response Body:**
+
 ## Update Incoming Fax Settings
 ### Description
 This function allows users to set incoming fax specific settings, like the file format of the fax document to be forwarded to the account.
