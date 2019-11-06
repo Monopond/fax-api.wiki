@@ -747,7 +747,7 @@ This function allows users to view all inbox messages received.
 | **id** | *String* |  The id of the incoming fax inbox message. |
 | **teamFaxNumber** | *String* |  The sender's fax number. |
 | **status** | *String* |  The status of the incoming fax inbox message. |
-| **tsi** | *String* |  The status of the inbound fax message; Possible Values: RELAYED, ON_HOLD |
+| **tsi** | *String* |  The status of the inbound fax message; Possible Values: `RELAYED`, `ON_HOLD` |
 | **cli** | *String* | The customer calling line identification; This will help the receiver to identify the caller. |
 | **dateReceived** | *String* |  The date when the fax was received in our system. |
 | **pages** | *Integer* |  The number of pages of the fax document. |
