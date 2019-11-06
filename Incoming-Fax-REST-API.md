@@ -742,12 +742,9 @@ This function allows users to view all inbox messages received.
 - Status: `200 OK`
 - Body: Incoming Fax Message Object
 
-**Incoming Fax Settings:**
-
 | Name | Type | Description |
 | --- | --- | --- |
-| **fileFormat** | *String* |  The file format of the document for the fax that will be forwarded to the account; Possible Values: `PDF`, `TIFF`, `PNG` |
-
+| **id** | *String* |  The id of the incoming fax inbox message. |
 
 **Sample Response Body:**
 ```json
@@ -791,16 +788,7 @@ This function allows users to delete the document attached to the inbox message.
 
 ### Response
 - Status: `204 NO CONTENT`
-- Body: _No response body__
-
-**Incoming Fax Settings:**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| **fileFormat** | *String* |  The file format of the document for the fax that will be forwarded to the account; Possible Values: `PDF`, `TIFF`, `PNG` |
-
-
-**Sample Response Body:**
+- Body: _No response body_
 
 ## Update Incoming Fax Settings
 ### Description
