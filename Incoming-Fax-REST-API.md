@@ -847,7 +847,7 @@ By default, if not set, the value of the file format is PDF.
 ### Description
 This function allows you to enable callback for incoming fax and set a callback URL. 
 
-Please see below for more details about [incoming fax callback](#incoming-fax-callback-service).
+Please see below for more details about [incoming fax callback](#iii-incoming-fax-callback-service).
 
 ### Request
 - URL: `/api/v1/incoming-fax-callback/settings`
