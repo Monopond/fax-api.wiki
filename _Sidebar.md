@@ -37,7 +37,7 @@
 - [[Update Fax Number Settings | Incoming Fax REST API#update-fax-number-settings]]
 - [[Update Incoming Fax Settings | Incoming Fax REST API#update-incoming-fax-settings]]
 - [[Update Incoming Fax Callback Settings | Incoming Fax REST API#update-incoming-fax-callback-settings]]
-#### [[Incoming Fax Callback Service | Incoming Fax REST API#incoming-fax-callback-service]]
+#### [[Incoming Fax Callback Service | Incoming Fax REST API#iii-incoming-fax-callback-service]]
 #### [[More Information | Incoming Fax REST API#more-information]]
 - [[Pagination | Incoming Fax REST API#pagination]]
 - [[Data Format | Incoming Fax REST API#data-format]]
