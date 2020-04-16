@@ -1,5 +1,5 @@
 ### [[Outgoing Fax SOAP API]]
-#### [[API Access and General Usage | Outgoing Fax SOAP API#api-access-and-general-usage]]
+#### [[API Access and General Usage | Outgoing Fax SOAP API#i-api-access-and-general-usage]]
 - [[Prerequisites | Outgoing Fax SOAP API#prerequisites]]
 - [[API Web Service | Outgoing Fax SOAP API#api-web-service]]
 - [[Building a Request | Outgoing Fax SOAP API#building-a-request]]
