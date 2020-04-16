@@ -12,7 +12,7 @@
 - [[FaxDocumentPreview | Outgoing Fax SOAP API#faxdocumentpreview]]
 - [[SaveFaxDocument | Outgoing Fax SOAP API#savefaxdocument]]
 - [[DeleteFaxDocument | Outgoing Fax SOAP API#deletefaxdocument]]
-#### [[Outbound Callback Service | Outgoing Fax SOAP API#outbound-callback-service]]
+#### [[Outbound Callback Service | Outgoing Fax SOAP API#iii-outbound-callback-service]]
 #### [[More Information | Outgoing Fax SOAP API#more-information]]
 - [[Exceptions/SOAP Faults | Outgoing Fax SOAP API#exceptionssoap-faults]]
 - [[General Parameters and File Formatting | Outgoing Fax SOAP API#general-parameters-and-file-formatting]]
