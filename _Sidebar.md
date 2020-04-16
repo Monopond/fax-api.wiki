@@ -20,11 +20,11 @@
 #### [[API Examples | Outgoing Fax SOAP API#api-examples]]
 
 ### [[Incoming Fax REST API]]
-#### [[API Access and General Usage |Incoming Fax REST API#api-access-and-general-usage]]
+#### [[API Access and General Usage |Incoming Fax REST API#i-api-access-and-general-usage]]
 - [[Prerequisites | Incoming Fax REST API#prerequisites]]
 - [[API Web Service | Incoming Fax REST API#api-web-service]]
 - [[Building a Request | Incoming Fax REST API#building-a-request]]
-#### [[Function Definitions | Incoming Fax REST API#function-definitions]]
+#### [[Function Definitions | Incoming Fax REST API#ii-function-definitions]]
 - [[Show Available Fax Number Locations/Areas | Incoming Fax REST API#show-available-fax-number-locationsareas]]
 - [[Show Available Fax Numbers | Incoming Fax REST API#show-available-fax-numbers]]
 - [[Show Subscription | Incoming Fax REST API#show-subscription]]
