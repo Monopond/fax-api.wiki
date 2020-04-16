@@ -3,7 +3,7 @@
 - [[Prerequisites | Outgoing Fax SOAP API#prerequisites]]
 - [[API Web Service | Outgoing Fax SOAP API#api-web-service]]
 - [[Building a Request | Outgoing Fax SOAP API#building-a-request]]
-#### [[Function Definitions | Outgoing Fax SOAP API#function-definitions]]
+#### [[Function Definitions | Outgoing Fax SOAP API#ii-function-definitions]]
 - [[SendFax | Outgoing Fax SOAP API#sendfax]]
 - [[FaxStatus | Outgoing Fax SOAP API#faxstatus]]
 - [[StopFax | Outgoing Fax SOAP API#stopfax]]
